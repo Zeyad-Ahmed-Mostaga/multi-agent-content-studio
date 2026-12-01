@@ -1,0 +1,23 @@
+[project]
+name = "supervisor-multi-agent"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+authors = [
+    { name = "Zeyad Ahmed", email = "ziada00700@gmail.com" }
+]
+requires-python = ">=3.12"
+dependencies = [
+    "langchain>=1.5.2",
+    "langchain-groq>=1.2.1",
+    "langgraph>=1.2.24",
+    "pydantic-settings>=2.16.3",
+    "python-dotenv>=1.2.4",
+]
+
+[project.scripts]
+supervisor-multi-agent = "supervisor_multi_agent:main"
+
+[build-system]
+requires = ["uv_build>=0.13.10,<0.14.0"]
+build-backend = "uv_build"
