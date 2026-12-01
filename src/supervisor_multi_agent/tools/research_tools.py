@@ -62,7 +62,7 @@ def search_web(query: str)-> dict:
             results.append({
                     'title': result.get('title'),
                     'url': result.get('url'),
-                    'content':result.get('content'),
+                    "content": (result.get("content") or "")[:1000],
                     'score': result.get('score')
             })
         return {
@@ -94,8 +94,8 @@ def extract_webpages(urls: list[str]) -> dict:
 
         results.append({
             "url": item.get("url"),
-            "content": content[:12000],
-            "content_truncated": len(content) > 12000,
+            "content": content[:4000],
+            "content_truncated": len(content) > 4000,
         })
 
     return {
