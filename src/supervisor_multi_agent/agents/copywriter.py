@@ -9,7 +9,7 @@ from supervisor_multi_agent.config.llm import get_copywriter_llm
 
 from langgraph.graph import StateGraph,START,END
 
-MAX_REVISIONS = 3
+MAX_REVISIONS = 1
 
 
 # Scemas 
