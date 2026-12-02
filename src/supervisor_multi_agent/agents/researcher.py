@@ -18,19 +18,20 @@ class ResearchFindings(BaseModel):
     finding: str = Field(
         description="A key finding discovered during the research."
     )
-    sources: list[str] = Field(
-        description="List of source URLs that support the finding."
-    )
+
 
 class ResearchReport(BaseModel):
-    topic:str = Field(
+    topic: str = Field(
         description="The main topic or research question being investigated."
-    )   
+    )
     summary: str = Field(
-        description="A concise summary of the research findings."
+        description="A concise summary of the research."
     )
     findings: list[ResearchFindings] = Field(
-        description="A list of key findings, each with supporting sources."
+        description="A list of key research findings."
+    )
+    sources: list[str] = Field(
+        description="A list of source URLs used throughout the research."
     )
 
 def build_researcher_agent():
