@@ -1,108 +1,80 @@
+
 from pprint import pprint
-from pydantic import BaseModel
 
-from supervisor_multi_agent.agents.researcher import (
-    build_researcher_agent,
-    ResearchReport,
-)
+from langchain_core.messages import HumanMessage, AIMessage, ToolMessage
+
+from supervisor_multi_agent.agents.researcher import build_researcher_agent
 
 
-def main() -> None:
-    researcher_agent = build_researcher_agent()
+def test_researcher():
+    researcher = build_researcher_agent()
 
-    print("\n" + "=" * 70)
-    print("RESEARCHER AGENT CREATED SUCCESSFULLY")
-    print("=" * 70)
-
-    results = researcher_agent.invoke(
-        {
-            "messages": [
-                {
-                    "role": "user",
-                    "content": (
-                        "Conduct research on LangChain agent architecture, "
-                        "focusing on create_agent, middleware, tool execution, "
-                        "and its relationship with LangGraph."
-                    ),
-                }
-            ]
-        }
+    topic = (
+        "How is Agentic AI changing modern software engineering, "
+        "particularly in software development workflows?"
     )
 
     print("\n" + "=" * 70)
-    print("FINAL STATE OVERVIEW")
+    print("RESEARCHER TEST")
     print("=" * 70)
-    print(f"\nAvailable state keys: {list(results.keys())}")
+    print(f"\nResearch Topic:\n{topic}")
+
+    result = researcher.invoke({
+        "messages": [
+            HumanMessage(content=f"Research this topic: {topic}")
+        ]
+    })
+
+    report = result.get("structured_response")
 
     print("\n" + "=" * 70)
-    print("STRUCTURED RESEARCH REPORT")
+    print("RESEARCH REPORT")
     print("=" * 70)
 
-    report = results.get("structured_response")
+    if report is None:
+        print("No structured response was returned.")
+        pprint(result)
+        return
 
-    if isinstance(report, ResearchReport):
-        print(f"\nTopic:\n{report.topic}")
-        print(f"\nSummary:\n{report.summary}")
+    print(report.model_dump_json(indent=2))
 
-        for index, finding in enumerate(report.findings, start=1):
-            print(f"\n{'-' * 60}")
-            print(f"Finding #{index}")
-            print("-" * 60)
-            print(f"\n{finding.finding}")
+    # Count actual tool calls from the conversation messages
+    search_calls = 0
+    extract_calls = 0
+    total_tool_calls = 0
 
-            print("\nSources:")
-            for source in finding.sources:
-                print(f"  - {source}")
+    for message in result.get("messages", []):
+        if isinstance(message, AIMessage):
+            for tool_call in message.tool_calls:
+                total_tool_calls += 1
 
-    elif isinstance(report, BaseModel):
-        pprint(report.model_dump(), sort_dicts=False, width=100)
-
-    elif isinstance(report, dict):
-        pprint(report, sort_dicts=False, width=100)
-
-    else:
-        print("No structured response returned.")
-        print(f"Response type: {type(report).__name__}")
+                if tool_call["name"] == "search_web":
+                    search_calls += 1
+                elif tool_call["name"] == "extract_webpages":
+                    extract_calls += 1
 
     print("\n" + "=" * 70)
-    print("AGENT EXECUTION TRACE")
+    print("TOOL USAGE")
     print("=" * 70)
-
-    messages = results.get("messages", [])
-
-    for index, message in enumerate(messages, start=1):
-        print(f"\n{'-' * 70}")
-        print(f"MESSAGE #{index}")
-        print("-" * 70)
-        print(f"Type: {type(message).__name__}")
-
-        print("\nContent:")
-        pprint(message.content, sort_dicts=False, width=100)
-
-        tool_calls = getattr(message, "tool_calls", [])
-        if tool_calls:
-            print("\nTool Calls:")
-
-            for call_index, tool_call in enumerate(tool_calls, start=1):
-                print(f"\n  Tool Call #{call_index}")
-                print(f"  Name: {tool_call.get('name')}")
-                print("  Arguments:")
-                pprint(tool_call.get("args", {}), sort_dicts=False, width=100)
-
-        if getattr(message, "type", None) == "tool":
-            print(f"\nTool Name: {message.name}")
-            print(f"Tool Call ID: {message.tool_call_id}")
+    print(f"Search calls: {search_calls}")
+    print(f"Extract calls: {extract_calls}")
+    print(f"Total tool calls: {total_tool_calls}")
 
     print("\n" + "=" * 70)
-    print("EXECUTION SUMMARY")
+    print("VALIDATION")
     print("=" * 70)
-    print(f"Total messages: {len(messages)}")
-    print(f"Structured output available: {report is not None}")
 
-    print("\n" + "=" * 70)
-    print("EXECUTION COMPLETED")
-    print("=" * 70)
+    assert report.topic, "Research topic is missing."
+    assert report.summary, "Research summary is missing."
+    assert isinstance(report.findings, list), "Findings must be a list."
+    assert isinstance(report.sources, list), "Sources must be a list."
+
+    assert search_calls <= 2, "Search limit exceeded."
+    assert extract_calls <= 2, "Extract limit exceeded."
+
+    print("ResearchReport structure: PASSED")
+    print("Tool limits: PASSED")
 
 
 if __name__ == "__main__":
-    main()
+    test_researcher()
