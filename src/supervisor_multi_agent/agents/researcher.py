@@ -53,11 +53,20 @@ def build_researcher_agent():
                                 "Try a different query or continue with available sources."),
                                  ),
             ToolCallLimitMiddleware(
+                                    tool_name="search_web",
+                                    run_limit=2,
+                                    exit_behavior="continue",
+                                ),
 
-                                run_limit=7,
+            ToolCallLimitMiddleware(
+                                        tool_name="extract_webpages",
+                                        run_limit=2,
+                                        exit_behavior="continue",
+                                    ),
 
-
-
+            ToolCallLimitMiddleware(
+                                        run_limit=5,
+                                        exit_behavior="end",
                                     ),
 
             ModelCallLimitMiddleware(
