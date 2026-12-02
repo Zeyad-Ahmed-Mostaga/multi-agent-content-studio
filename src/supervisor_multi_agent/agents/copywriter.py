@@ -72,7 +72,7 @@ def generate_content(state:CopywriterState)->dict:
 
 # Review node to evaluate the generated content against the research report and instructions
 def review_content(state:CopywriterState)->dict:
-    reviewr_llm = get_copywriter_llm().with_structured_output(schema=ReviewFeedback,method="json_schema")
+    reviewr_llm = get_copywriter_llm().with_structured_output(schema=ReviewFeedback,method="json_schema",strict=True)
     draft_content = state.get('draft_content','')
     instructions = state.get("instructions", "Write a comprehensive and well-structured article based on the research.")
     research_report = state["research_report"]
