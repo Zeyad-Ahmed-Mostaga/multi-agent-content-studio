@@ -94,8 +94,8 @@ def extract_webpages(urls: list[str]) -> dict:
 
         results.append({
             "url": item.get("url"),
-            "content": content[:4000],
-            "content_truncated": len(content) > 4000,
+            "content": content[:2000],
+            "content_truncated": len(content) > 2000,
         })
 
     return {
