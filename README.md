@@ -1,5 +1,13 @@
 <div align="center">
 
+<p>
+<img src="docs/icons/brain-violet.svg" width="40" alt="">
+<img src="docs/icons/arrow-right-slate.svg" width="20" alt="">
+<img src="docs/icons/microscope-blue.svg" width="40" alt="">
+<img src="docs/icons/arrow-right-slate.svg" width="20" alt="">
+<img src="docs/icons/pen-pink.svg" width="40" alt="">
+</p>
+
 <h1>Multi-Agent Content Studio</h1>
 
 <p><strong>Research → write → review — orchestrated by a supervisor that never writes a word itself.</strong></p>
@@ -11,19 +19,19 @@ and a <strong>Copywriter</strong> turns that report into reviewed, source-backed
 </p>
 
 <p>
-  <img src="https://img.shields.io/badge/Python-3.12%2B-3776AB?logo=python&logoColor=white" alt="Python 3.12+">
-  <img src="https://img.shields.io/badge/LangGraph-1.2.24-1C3C3C?logo=langchain&logoColor=white" alt="LangGraph 1.2.24">
-  <img src="https://img.shields.io/badge/LangChain-1.5.2-1C3C3C?logo=langchain&logoColor=white" alt="LangChain 1.5.2">
-  <img src="https://img.shields.io/badge/Groq-gpt--oss--120b%20%7C%2020b-F55036" alt="Groq models">
-  <img src="https://img.shields.io/badge/Tavily-search%20%2B%20extract-2E7D32" alt="Tavily">
-  <img src="https://img.shields.io/badge/LangSmith-tracing-1C3C3C" alt="LangSmith">
-  <img src="https://img.shields.io/badge/uv-lockfile-6E56CF" alt="uv">
+  <img src="https://img.shields.io/badge/Python-3.12%2B-2563EB?style=flat-square&logo=python&logoColor=white" alt="Python 3.12+">
+  <img src="https://img.shields.io/badge/LangGraph-1.2.24-7C3AED?style=flat-square&logo=langchain&logoColor=white" alt="LangGraph 1.2.24">
+  <img src="https://img.shields.io/badge/LangChain-1.5.2-DB2777?style=flat-square&logo=langchain&logoColor=white" alt="LangChain 1.5.2">
+  <img src="https://img.shields.io/badge/Groq-gpt--oss--120b%20%7C%2020b-B45309?style=flat-square" alt="Groq models">
+  <img src="https://img.shields.io/badge/Tavily-search%20%2B%20extract-0E7490?style=flat-square" alt="Tavily">
+  <img src="https://img.shields.io/badge/LangSmith-tracing-047857?style=flat-square" alt="LangSmith">
+  <img src="https://img.shields.io/badge/uv-lockfile-64748B?style=flat-square" alt="uv">
 </p>
 
 <p>
-  <img src="https://img.shields.io/github/last-commit/Zeyad-Ahmed-Mostaga/multi-agent-content-studio?style=flat&label=last%20commit" alt="Last commit">
-  <img src="https://img.shields.io/github/languages/top/Zeyad-Ahmed-Mostaga/multi-agent-content-studio?style=flat" alt="Top language">
-  <img src="https://img.shields.io/github/repo-size/Zeyad-Ahmed-Mostaga/multi-agent-content-studio?style=flat&label=repo%20size" alt="Repo size">
+  <img src="https://img.shields.io/github/last-commit/Zeyad-Ahmed-Mostaga/multi-agent-content-studio?style=flat-square&label=last%20commit&color=64748B" alt="Last commit">
+  <img src="https://img.shields.io/github/languages/top/Zeyad-Ahmed-Mostaga/multi-agent-content-studio?style=flat-square&color=64748B" alt="Top language">
+  <img src="https://img.shields.io/github/repo-size/Zeyad-Ahmed-Mostaga/multi-agent-content-studio?style=flat-square&label=repo%20size&color=64748B" alt="Repo size">
 </p>
 
 <p>
@@ -49,21 +57,36 @@ and a <strong>Copywriter</strong> turns that report into reviewed, source-backed
 
 ---
 
-## 📖 Overview
+## <img src="docs/icons/book-open-variant-violet.svg" width="24" alt=""> Overview
 
 **Multi-Agent Content Studio** turns a one-line request such as *"research agentic AI in software engineering and write an article"* into a researched, reviewed, source-cited piece of content.
 
 <table>
 <tr>
-<td>🧠 <b>Supervisor</b><br/>Routes every request and answers the user. Never writes content itself.<br/><code>StateGraph</code> + one handoff tool</td>
-<td>🔬 <b>Researcher</b><br/>Searches the web, extracts pages, returns a typed report.<br/><code>create_agent</code> + guardrail middleware</td>
-<td>✍️ <b>Copywriter</b><br/>Drafts from the report, then reviews and revises its own work.<br/><code>StateGraph</code> + conditional edges</td>
+<td align="center" width="33%">
+  <img src="docs/icons/brain-violet.svg" width="40" alt=""><br/>
+  <b>Supervisor</b><br/>
+  Routes every request and answers the user. Never writes content itself.<br/>
+  <code>StateGraph</code> + one handoff tool
+</td>
+<td align="center" width="33%">
+  <img src="docs/icons/microscope-blue.svg" width="40" alt=""><br/>
+  <b>Researcher</b><br/>
+  Searches the web, extracts pages, returns a typed report.<br/>
+  <code>create_agent</code> + guardrail middleware
+</td>
+<td align="center" width="33%">
+  <img src="docs/icons/pen-pink.svg" width="40" alt=""><br/>
+  <b>Copywriter</b><br/>
+  Drafts from the report, then reviews and revises its own work.<br/>
+  <code>StateGraph</code> + conditional edges
+</td>
 </tr>
 </table>
 
 ### At a glance
 
-| | 🧠 Supervisor | 🔬 Researcher | ✍️ Copywriter |
+| | <img src="docs/icons/brain-violet.svg" width="16" alt=""> Supervisor | <img src="docs/icons/microscope-blue.svg" width="16" alt=""> Researcher | <img src="docs/icons/pen-pink.svg" width="16" alt=""> Copywriter |
 | :--- | :--- | :--- | :--- |
 | **Model** | `gpt-oss-120b` | `gpt-oss-120b` | `gpt-oss-20b` |
 | **Tools** | `handoff_to_subagent` | `search_web`, `extract_webpages` | — |
@@ -73,29 +96,29 @@ and a <strong>Copywriter</strong> turns that report into reviewed, source-backed
 
 | Path | Flow |
 | :--- | :--- |
-| 💬 **Chat** | 👤 → 🧠 → 💬 |
-| 🔬 **Research only** | 👤 → 🧠 → 🔬 → 🧠 → 💬 |
-| ✍️ **Writing** | 👤 → 🧠 → 🔬 → 🧠 → ✍️ → 📄 |
-| ❓ **Ambiguous** | 👤 → 🧠 → ❓ *(asks before delegating)* |
+| <img src="docs/icons/comment-outline-slate.svg" width="18" alt=""> **Chat** | <img src="docs/icons/account-slate.svg" width="20" alt="user"> <img src="docs/icons/arrow-right-slate.svg" width="16" alt=""> <img src="docs/icons/brain-violet.svg" width="20" alt="supervisor"> <img src="docs/icons/arrow-right-slate.svg" width="16" alt=""> <img src="docs/icons/comment-outline-slate.svg" width="20" alt="reply"> |
+| <img src="docs/icons/microscope-blue.svg" width="18" alt=""> **Research only** | <img src="docs/icons/account-slate.svg" width="20" alt="user"> <img src="docs/icons/arrow-right-slate.svg" width="16" alt=""> <img src="docs/icons/brain-violet.svg" width="20" alt="supervisor"> <img src="docs/icons/arrow-right-slate.svg" width="16" alt=""> <img src="docs/icons/microscope-blue.svg" width="20" alt="researcher"> <img src="docs/icons/arrow-right-slate.svg" width="16" alt=""> <img src="docs/icons/brain-violet.svg" width="20" alt="supervisor"> <img src="docs/icons/arrow-right-slate.svg" width="16" alt=""> <img src="docs/icons/comment-outline-slate.svg" width="20" alt="reply"> |
+| <img src="docs/icons/pen-pink.svg" width="18" alt=""> **Writing** | <img src="docs/icons/account-slate.svg" width="20" alt="user"> <img src="docs/icons/arrow-right-slate.svg" width="16" alt=""> <img src="docs/icons/brain-violet.svg" width="20" alt="supervisor"> <img src="docs/icons/arrow-right-slate.svg" width="16" alt=""> <img src="docs/icons/microscope-blue.svg" width="20" alt="researcher"> <img src="docs/icons/arrow-right-slate.svg" width="16" alt=""> <img src="docs/icons/brain-violet.svg" width="20" alt="supervisor"> <img src="docs/icons/arrow-right-slate.svg" width="16" alt=""> <img src="docs/icons/pen-pink.svg" width="20" alt="copywriter"> <img src="docs/icons/arrow-right-slate.svg" width="16" alt=""> <img src="docs/icons/file-document-outline-slate.svg" width="20" alt="document"> |
+| <img src="docs/icons/help-circle-outline-amber.svg" width="18" alt=""> **Ambiguous** | <img src="docs/icons/account-slate.svg" width="20" alt="user"> <img src="docs/icons/arrow-right-slate.svg" width="16" alt=""> <img src="docs/icons/brain-violet.svg" width="20" alt="supervisor"> <img src="docs/icons/arrow-right-slate.svg" width="16" alt=""> <img src="docs/icons/help-circle-outline-amber.svg" width="20" alt="asks for clarification"> |
 
 ### What makes it more than a prompt chain
 
 <table>
 <tr>
-<td>🔀 <b>Typed handoffs</b><br/>One tool returns a LangGraph <code>Command</code>, so state update and graph jump happen atomically.</td>
-<td>🛡️ <b>Guardrails as middleware</b><br/>Retries, per-tool caps, a total tool cap and a model-call cap — declarative, not buried in prompts.</td>
+<td><img src="docs/icons/swap-horizontal-violet.svg" width="24" alt=""> <b>Typed handoffs</b><br/>One tool returns a LangGraph <code>Command</code>, so state update and graph jump happen atomically.</td>
+<td><img src="docs/icons/shield-check-outline-cyan.svg" width="24" alt=""> <b>Guardrails as middleware</b><br/>Retries, per-tool caps, a total tool cap and a model-call cap — declarative, not buried in prompts.</td>
 </tr>
 <tr>
-<td>📐 <b>Structured contracts</b><br/>A Pydantic <code>ResearchReport</code> from the researcher; a strict JSON-schema <code>ReviewFeedback</code> from the reviewer.</td>
-<td>🧵 <b>Conversation memory</b><br/>An <code>InMemorySaver</code> checkpointer keeps one thread alive for the whole session.</td>
+<td><img src="docs/icons/code-braces-blue.svg" width="24" alt=""> <b>Structured contracts</b><br/>A Pydantic <code>ResearchReport</code> from the researcher; a strict JSON-schema <code>ReviewFeedback</code> from the reviewer.</td>
+<td><img src="docs/icons/memory-emerald.svg" width="24" alt=""> <b>Conversation memory</b><br/>An <code>InMemorySaver</code> checkpointer keeps one thread alive for the whole session.</td>
 </tr>
 <tr>
-<td>🔁 <b>Self-review loop</b><br/>Every draft is scored against the research before it ships; one revision is allowed.</td>
-<td>🎛️ <b>Per-agent models</b><br/>Model IDs and temperatures are environment-driven and cached per agent.</td>
+<td><img src="docs/icons/refresh-auto-pink.svg" width="24" alt=""> <b>Self-review loop</b><br/>Every draft is scored against the research before it ships; one revision is allowed.</td>
+<td><img src="docs/icons/tune-variant-amber.svg" width="24" alt=""> <b>Per-agent models</b><br/>Model IDs and temperatures are environment-driven and cached per agent.</td>
 </tr>
 <tr>
-<td>📏 <b>Bounded context</b><br/>Subagents get a task brief, not the transcript; tool payloads are truncated.</td>
-<td>🔭 <b>Observable</b><br/>LangSmith tracing variables ship in <code>.env.example</code>.</td>
+<td><img src="docs/icons/contain-slate.svg" width="24" alt=""> <b>Bounded context</b><br/>Subagents get a task brief, not the transcript; tool payloads are truncated.</td>
+<td><img src="docs/icons/eye-outline-violet.svg" width="24" alt=""> <b>Observable</b><br/>LangSmith tracing variables ship in <code>.env.example</code>.</td>
 </tr>
 </table>
 
@@ -104,25 +127,25 @@ and a <strong>Copywriter</strong> turns that report into reviewed, source-backed
 
 ---
 
-## 🧭 How a request flows
+## <img src="docs/icons/transit-connection-variant-blue.svg" width="24" alt=""> How a request flows
 
 *The supervisor classifies each turn into one of three paths — rules from `prompts/supervisor.py`.*
 
 | The user asks for… | Supervisor behaviour | Subagents |
 | :--- | :--- | :--- |
 | Greetings, small talk, identity questions, simple questions | Answers directly — no tools | — |
-| Research, investigation, an evidence-based answer | Hands off to the Researcher, then answers from the report | 🔬 Researcher |
-| An article, blog post, report or other substantial content | Hands off to the Researcher **first**, then to the Copywriter | 🔬 Researcher → ✍️ Copywriter |
+| Research, investigation, an evidence-based answer | Hands off to the Researcher, then answers from the report | <img src="docs/icons/microscope-blue.svg" width="16" alt=""> Researcher |
+| An article, blog post, report or other substantial content | Hands off to the Researcher **first**, then to the Copywriter | <img src="docs/icons/microscope-blue.svg" width="16" alt=""> Researcher → <img src="docs/icons/pen-pink.svg" width="16" alt=""> Copywriter |
 | Something vague ("write something for an important occasion") | Asks for clarification before delegating | — |
 
 ### A writing request, end to end
 
 ```mermaid
 sequenceDiagram
-    actor U as 👤 User (CLI)
-    participant S as 🧠 Supervisor
-    participant R as 🔬 Researcher
-    participant C as ✍️ Copywriter
+    actor U as User (CLI)
+    participant S as Supervisor
+    participant R as Researcher
+    participant C as Copywriter
     U->>S: "research X, then write an article"
     S->>R: handoff_to_subagent(researcher)
     Note over R: search_web ×≤2 · extract_webpages ×≤2
@@ -159,7 +182,7 @@ AIMessage(name="copywriter") ← final content
 
 ---
 
-## 🧱 Architecture
+## <img src="docs/icons/sitemap-outline-violet.svg" width="24" alt=""> Architecture
 
 <p align="center">
   <img src="src/supervisor_graph.png" alt="Compiled supervisor graph rendered by LangGraph" width="900">
@@ -171,12 +194,12 @@ AIMessage(name="copywriter") ← final content
 
 ```mermaid
 flowchart TD
-    CLI["👤 CLI · main.py"]:::io
+    CLI["CLI · main.py"]:::io
     START(["START"]):::io
-    S["🧠 supervisor"]:::sup
-    T["🧰 tools · handoff_to_subagent"]:::tool
-    R["🔬 call_researcher"]:::res
-    C["✍️ call_copywriter"]:::cw
+    S["supervisor"]:::sup
+    T["tools · handoff_to_subagent"]:::tool
+    R["call_researcher"]:::res
+    C["call_copywriter"]:::cw
     END(["END"]):::io
 
     CLI --> START --> S
@@ -187,11 +210,11 @@ flowchart TD
     R --> S
     C --> END
 
-    classDef sup fill:#1C3C3C,color:#FFFFFF,stroke-width:2px
-    classDef tool fill:#334155,color:#FFFFFF,stroke-width:2px
-    classDef res fill:#1D4ED8,color:#FFFFFF,stroke-width:2px
-    classDef cw fill:#7C3AED,color:#FFFFFF,stroke-width:2px
-    classDef io fill:#0F766E,color:#FFFFFF,stroke-width:2px
+    classDef sup fill:#7C3AED,color:#FFFFFF,stroke-width:2px
+    classDef tool fill:#0E7490,color:#FFFFFF,stroke-width:2px
+    classDef res fill:#2563EB,color:#FFFFFF,stroke-width:2px
+    classDef cw fill:#DB2777,color:#FFFFFF,stroke-width:2px
+    classDef io fill:#047857,color:#FFFFFF,stroke-width:2px
 ```
 
 `tools` is a `ToolNode` registered with `destinations=("call_researcher", "call_copywriter")`, which turns the tool's `Command(goto=…)` into real graph edges. The CLI node is shown for context; it is not part of the graph.
@@ -200,20 +223,20 @@ flowchart TD
 
 ```mermaid
 flowchart LR
-    M["🧠 model<br/>default gpt-oss-120b · t=0"]:::res
-    T["🧰 tools<br/>search_web · extract_webpages"]:::tool
+    M["model<br/>default gpt-oss-120b · t=0"]:::res
+    T["tools<br/>search_web · extract_webpages"]:::tool
     O(["structured_response<br/>ResearchReport"]):::io
-    G["🛡️ middleware<br/>retries · call limits"]:::sup
+    G["middleware<br/>retries · call limits"]:::sup
 
     M -->|tool calls| T
     T --> M
     M -->|ToolStrategy| O
     G -. wraps every model turn .-> M
 
-    classDef sup fill:#1C3C3C,color:#FFFFFF,stroke-width:2px
-    classDef tool fill:#334155,color:#FFFFFF,stroke-width:2px
-    classDef res fill:#1D4ED8,color:#FFFFFF,stroke-width:2px
-    classDef io fill:#0F766E,color:#FFFFFF,stroke-width:2px
+    classDef sup fill:#7C3AED,color:#FFFFFF,stroke-width:2px
+    classDef tool fill:#0E7490,color:#FFFFFF,stroke-width:2px
+    classDef res fill:#2563EB,color:#FFFFFF,stroke-width:2px
+    classDef io fill:#047857,color:#FFFFFF,stroke-width:2px
 ```
 
 The real graph contains one `ModelCallLimitMiddleware` node and three `ToolCallLimitMiddleware` nodes around the model.
@@ -223,9 +246,9 @@ The real graph contains one `ModelCallLimitMiddleware` node and three `ToolCallL
 ```mermaid
 flowchart TD
     START(["START"]):::io
-    G["✍️ generate_content"]:::cw
-    V["🔍 review_content"]:::sup
-    F["✅ finalize_content"]:::io
+    G["generate_content"]:::cw
+    V["review_content"]:::sup
+    F["finalize_content"]:::io
     END(["END"]):::io
 
     START --> G --> V
@@ -234,9 +257,9 @@ flowchart TD
     V -->|not approved · budget exhausted| F
     F --> END
 
-    classDef sup fill:#1C3C3C,color:#FFFFFF,stroke-width:2px
-    classDef cw fill:#7C3AED,color:#FFFFFF,stroke-width:2px
-    classDef io fill:#0F766E,color:#FFFFFF,stroke-width:2px
+    classDef sup fill:#7C3AED,color:#FFFFFF,stroke-width:2px
+    classDef cw fill:#DB2777,color:#FFFFFF,stroke-width:2px
+    classDef io fill:#047857,color:#FFFFFF,stroke-width:2px
 ```
 
 ### Shared state
@@ -276,9 +299,9 @@ flowchart TD
 
 ---
 
-## 🔬 The agents
+## <img src="docs/icons/robot-outline-pink.svg" width="24" alt=""> The agents
 
-### 🧠 Supervisor — `agents/supervisor.py`
+### <img src="docs/icons/brain-violet.svg" width="20" alt=""> Supervisor — `agents/supervisor.py`
 
 - **Model** — `get_supervisor_llm()` → `ChatGroq(model=SUPERVISOR_MODEL, temperature=0)` with `handoff_to_subagent` bound.
 - **Handoff tool** — `handoff_to_subagent(agent_name: Literal["researcher", "copywriter"], task_description: str)`. Its docstring *is* the routing contract the model reads; it returns `Command(goto=f"call_{agent_name}", update={...})`.
@@ -287,7 +310,7 @@ flowchart TD
 - **Memory** — compiled with `InMemorySaver(serde=JsonPlusSerializer(allowed_msgpack_modules=[ResearchReport, ResearchFindings]))`, so Pydantic models round-trip safely through checkpoints. Callers set `recursion_limit: 50`.
 - **Policy** — never write content itself · never skip the Researcher for a writing request · research completion is *not* task completion · reply in the user's language.
 
-### 🔬 Researcher — `agents/researcher.py`
+### <img src="docs/icons/microscope-blue.svg" width="20" alt=""> Researcher — `agents/researcher.py`
 
 Created with:
 
@@ -304,7 +327,7 @@ create_agent(
 
 The prompt requires at most **two** `search_web` calls per task, a preference for primary and official sources, no invented facts or URLs, URLs only in `sources`, and no article writing.
 
-### ✍️ Copywriter — `agents/copywriter.py`
+### <img src="docs/icons/pen-pink.svg" width="20" alt=""> Copywriter — `agents/copywriter.py`
 
 | Node | What it does |
 | :--- | :--- |
@@ -329,23 +352,23 @@ The prompt requires at most **two** `search_web` calls per task, a preference fo
 
 ---
 
-## 🧰 Tools and guardrails
+## <img src="docs/icons/toolbox-outline-cyan.svg" width="24" alt=""> Tools and guardrails
 
 <p align="center">
-  <img src="https://img.shields.io/badge/search_web-%E2%89%A4%202%20per%20run-1D4ED8" alt="search_web at most 2 per run">
-  <img src="https://img.shields.io/badge/extract_webpages-%E2%89%A4%202%20per%20run-1D4ED8" alt="extract_webpages at most 2 per run">
-  <img src="https://img.shields.io/badge/tool%20calls-%E2%89%A4%205-334155" alt="tool calls at most 5">
-  <img src="https://img.shields.io/badge/model%20calls-%E2%89%A4%2012-334155" alt="model calls at most 12">
-  <img src="https://img.shields.io/badge/revisions-%E2%89%A4%201-7C3AED" alt="revisions at most 1">
-  <img src="https://img.shields.io/badge/recursion%20limit-50-0F766E" alt="recursion limit 50">
+  <img src="https://img.shields.io/badge/search_web-%E2%89%A4%202%20per%20run-2563EB?style=flat-square" alt="search_web at most 2 per run">
+  <img src="https://img.shields.io/badge/extract_webpages-%E2%89%A4%202%20per%20run-2563EB?style=flat-square" alt="extract_webpages at most 2 per run">
+  <img src="https://img.shields.io/badge/tool%20calls-%E2%89%A4%205-0E7490?style=flat-square" alt="tool calls at most 5">
+  <img src="https://img.shields.io/badge/model%20calls-%E2%89%A4%2012-0E7490?style=flat-square" alt="model calls at most 12">
+  <img src="https://img.shields.io/badge/revisions-%E2%89%A4%201-DB2777?style=flat-square" alt="revisions at most 1">
+  <img src="https://img.shields.io/badge/recursion%20limit-50-047857?style=flat-square" alt="recursion limit 50">
 </p>
 
 ### Research tools — `tools/research_tools.py`
 
 | Tool | Input constraints | Backend | Returns |
 | :--- | :--- | :--- | :--- |
-| `search_web` | `query`: 3–500 chars | `TavilySearch(max_results=3, topic="general", search_depth="basic")` | `query`, `total_results`, and per result `title`, `url`, `content` *(first 1000 chars)*, `score` |
-| `extract_webpages` | `urls`: 1–3 URLs | `TavilyExtract(extract_depth="basic", format="markdown")` | `total_extracted`, per URL `content` *(first 2000 chars)* + `content_truncated`, and `failed_results` |
+| <img src="docs/icons/magnify-blue.svg" width="18" alt=""> `search_web` | `query`: 3–500 chars | `TavilySearch(max_results=3, topic="general", search_depth="basic")` | `query`, `total_results`, and per result `title`, `url`, `content` *(first 1000 chars)*, `score` |
+| <img src="docs/icons/file-download-outline-blue.svg" width="18" alt=""> `extract_webpages` | `urls`: 1–3 URLs | `TavilyExtract(extract_depth="basic", format="markdown")` | `total_extracted`, per URL `content` *(first 2000 chars)* + `content_truncated`, and `failed_results` |
 
 `TAVILY_API_KEY` is exported into `os.environ` when the module is imported.
 
@@ -353,19 +376,19 @@ The prompt requires at most **two** `search_web` calls per task, a preference fo
 
 | Middleware | Configuration | Effect |
 | :--- | :--- | :--- |
-| `ModelRetryMiddleware` | `max_retries=3` | Retries failed model calls |
-| `ToolRetryMiddleware` | `max_retries=3`, custom `on_failure` | Retries failed tool calls; on final failure returns a message telling the model to try a different query or continue with the available sources |
-| `ToolCallLimitMiddleware` | `tool_name="search_web"`, `run_limit=2`, `exit_behavior="continue"` | Caps searches per run; further searches are blocked while the run continues |
-| `ToolCallLimitMiddleware` | `tool_name="extract_webpages"`, `run_limit=2`, `exit_behavior="continue"` | Caps extractions per run in the same way |
-| `ToolCallLimitMiddleware` | `run_limit=5`, `exit_behavior="end"` | Hard stop after 5 tool calls of any kind |
-| `ModelCallLimitMiddleware` | `run_limit=12`, `exit_behavior="end"` | Hard stop after 12 model calls |
+| <img src="docs/icons/refresh-cyan.svg" width="18" alt=""> `ModelRetryMiddleware` | `max_retries=3` | Retries failed model calls |
+| <img src="docs/icons/refresh-cyan.svg" width="18" alt=""> `ToolRetryMiddleware` | `max_retries=3`, custom `on_failure` | Retries failed tool calls; on final failure returns a message telling the model to try a different query or continue with the available sources |
+| <img src="docs/icons/counter-cyan.svg" width="18" alt=""> `ToolCallLimitMiddleware` | `tool_name="search_web"`, `run_limit=2`, `exit_behavior="continue"` | Caps searches per run; further searches are blocked while the run continues |
+| <img src="docs/icons/counter-cyan.svg" width="18" alt=""> `ToolCallLimitMiddleware` | `tool_name="extract_webpages"`, `run_limit=2`, `exit_behavior="continue"` | Caps extractions per run in the same way |
+| <img src="docs/icons/stop-circle-outline-red.svg" width="18" alt=""> `ToolCallLimitMiddleware` | `run_limit=5`, `exit_behavior="end"` | Hard stop after 5 tool calls of any kind |
+| <img src="docs/icons/stop-circle-outline-red.svg" width="18" alt=""> `ModelCallLimitMiddleware` | `run_limit=12`, `exit_behavior="end"` | Hard stop after 12 model calls |
 
 > [!NOTE]
 > Limits are **per run** — one `invoke()` of the Researcher. The `recursion_limit: 50` is set by the callers (`main.py` and the tests), not by the graph itself.
 
 ---
 
-## 📁 Project structure
+## <img src="docs/icons/folder-outline-slate.svg" width="24" alt=""> Project structure
 
 ```text
 multi-agent-content-studio/
@@ -375,6 +398,8 @@ multi-agent-content-studio/
 ├── pyproject.toml                       # Metadata, dependencies, console script, uv_build backend
 ├── uv.lock                              # Fully resolved dependency graph
 ├── README.md
+├── docs/
+│   └── icons/                           # Theme-aware SVG icons used by this README
 ├── src/
 │   ├── supervisor_graph.png             # Rendered diagram of the compiled supervisor
 │   └── supervisor_multi_agent/
@@ -402,15 +427,15 @@ multi-agent-content-studio/
 
 ---
 
-## 🚀 Quick start
+## <img src="docs/icons/rocket-launch-outline-emerald.svg" width="24" alt=""> Quick start
 
 ### Prerequisites
 
-- **Python 3.12+** — `.python-version` pins 3.12 and `requires-python = ">=3.12"`
-- **[uv](https://docs.astral.sh/uv/)**
-- A **Groq** API key and a **Tavily** API key *(LangSmith is optional)*
+- <img src="docs/icons/file-code-outline-slate.svg" width="18" alt=""> **Python 3.12+** — `.python-version` pins 3.12 and `requires-python = ">=3.12"`
+- <img src="docs/icons/package-variant-slate.svg" width="18" alt=""> **[uv](https://docs.astral.sh/uv/)**
+- <img src="docs/icons/key-outline-amber.svg" width="18" alt=""> A **Groq** API key and a **Tavily** API key *(LangSmith is optional)*
 
-### 1 · Install
+### <img src="docs/icons/download-outline-emerald.svg" width="20" alt=""> 1 · Install
 
 ```bash
 git clone https://github.com/Zeyad-Ahmed-Mostaga/multi-agent-content-studio.git
@@ -420,7 +445,7 @@ uv sync              # creates .venv from uv.lock
 # or: uv sync --frozen   # fail instead of re-resolving the lockfile
 ```
 
-### 2 · Configure
+### <img src="docs/icons/content-copy-emerald.svg" width="20" alt=""> 2 · Configure
 
 ```bash
 cp .env.example .env
@@ -431,7 +456,7 @@ Then fill in `GROQ_API_KEY` and `TAVILY_API_KEY`.
 > [!IMPORTANT]
 > **Keys are validated at import time.** `Settings` is instantiated as soon as the agents are imported, so a missing key fails immediately with a Pydantic `ValidationError` rather than at the first LLM call.
 
-### 3 · Run
+### <img src="docs/icons/play-circle-outline-emerald.svg" width="20" alt=""> 3 · Run
 
 ```bash
 uv run python -m supervisor_multi_agent.main
@@ -439,9 +464,9 @@ uv run python -m supervisor_multi_agent.main
 
 | Command | What it does |
 | :--- | :--- |
-| `uv run python -m supervisor_multi_agent.main` | Starts the chat CLI *(recommended)* |
-| `uv run python src/supervisor_multi_agent/main.py` | Same CLI, executed as a file |
-| `uv run supervisor-multi-agent` | ⚠️ Prints `Hello from supervisor-multi-agent!` |
+| <img src="docs/icons/console-emerald.svg" width="18" alt=""> `uv run python -m supervisor_multi_agent.main` | Starts the chat CLI *(recommended)* |
+| <img src="docs/icons/file-code-outline-slate.svg" width="18" alt=""> `uv run python src/supervisor_multi_agent/main.py` | Same CLI, executed as a file |
+| <img src="docs/icons/power-plug-off-outline-red.svg" width="18" alt=""> `uv run supervisor-multi-agent` | Prints `Hello from supervisor-multi-agent!` |
 
 > [!WARNING]
 > The console script `supervisor-multi-agent` points at the placeholder `main()` in `__init__.py`, not at the CLI. Use `python -m supervisor_multi_agent.main` until the entry point is fixed.
@@ -467,51 +492,51 @@ Goodbye!
 
 | Behaviour | Detail |
 | :--- | :--- |
-| 🧵 **Session memory** | One thread (`thread_id="thread_test_001"`) is reused for the whole session, so follow-ups can build on earlier research |
-| 🚪 **Exit** | `exit` or `quit` ends the session; empty input is ignored |
-| 🛟 **Error handling** | Exceptions are caught per turn and printed as `Error: <Type>: <message>`, so a failed turn does not kill the session |
-| ⏳ **No streaming** | Each turn is a single blocking `invoke()`; only the last message is printed |
+| <img src="docs/icons/memory-emerald.svg" width="18" alt=""> **Session memory** | One thread (`thread_id="thread_test_001"`) is reused for the whole session, so follow-ups can build on earlier research |
+| <img src="docs/icons/exit-to-app-slate.svg" width="18" alt=""> **Exit** | `exit` or `quit` ends the session; empty input is ignored |
+| <img src="docs/icons/lifebuoy-emerald.svg" width="18" alt=""> **Error handling** | Exceptions are caught per turn and printed as `Error: <Type>: <message>`, so a failed turn does not kill the session |
+| <img src="docs/icons/timer-off-outline-amber.svg" width="18" alt=""> **No streaming** | Each turn is a single blocking `invoke()`; only the last message is printed |
 
 ---
 
-## 🔧 Configuration
+## <img src="docs/icons/cog-outline-slate.svg" width="24" alt=""> Configuration
 
 *Everything is environment-driven via `pydantic-settings` (`config/settings.py`). Extra variables are ignored, and both API keys are `SecretStr`.*
 
 | Variable | Required | Default | Used by |
 | :--- | :---: | :--- | :--- |
-| `GROQ_API_KEY` | ✅ | — | All three LLM factories |
-| `TAVILY_API_KEY` | ✅ | — | `search_web` / `extract_webpages` |
-| `SUPERVISOR_MODEL` | — | `openai/gpt-oss-120b` | Supervisor |
-| `RESEARCHER_MODEL` | — | `openai/gpt-oss-120b` | Researcher |
-| `COPYWRITER_MODEL` | — | `openai/gpt-oss-20b` | Copywriter **and** reviewer |
-| `LANGSMITH_TRACING` | — | — | Enables LangSmith tracing (`true`) |
-| `LANGSMITH_API_KEY` | — | — | LangSmith authentication |
-| `LANGSMITH_PROJECT` | — | — | LangSmith project name |
+| `GROQ_API_KEY` | <img src="docs/icons/check-circle-emerald.svg" width="16" alt="required"> | — | All three LLM factories |
+| `TAVILY_API_KEY` | <img src="docs/icons/check-circle-emerald.svg" width="16" alt="required"> | — | `search_web` / `extract_webpages` |
+| `SUPERVISOR_MODEL` | <img src="docs/icons/minus-circle-outline-slate.svg" width="16" alt="optional"> | `openai/gpt-oss-120b` | Supervisor |
+| `RESEARCHER_MODEL` | <img src="docs/icons/minus-circle-outline-slate.svg" width="16" alt="optional"> | `openai/gpt-oss-120b` | Researcher |
+| `COPYWRITER_MODEL` | <img src="docs/icons/minus-circle-outline-slate.svg" width="16" alt="optional"> | `openai/gpt-oss-20b` | Copywriter **and** reviewer |
+| `LANGSMITH_TRACING` | <img src="docs/icons/minus-circle-outline-slate.svg" width="16" alt="optional"> | — | Enables LangSmith tracing (`true`) |
+| `LANGSMITH_API_KEY` | <img src="docs/icons/minus-circle-outline-slate.svg" width="16" alt="optional"> | — | LangSmith authentication |
+| `LANGSMITH_PROJECT` | <img src="docs/icons/minus-circle-outline-slate.svg" width="16" alt="optional"> | — | LangSmith project name |
 
 ### Models and temperatures
 
 | Role | Factory | Default model | Temperature |
 | :--- | :--- | :--- | :---: |
-| Supervisor | `get_supervisor_llm()` | `openai/gpt-oss-120b` | `0.0` |
-| Researcher | `get_researcher_llm()` | `openai/gpt-oss-120b` | `0.0` |
-| Copywriter *(drafting)* | `get_copywriter_llm()` | `openai/gpt-oss-20b` | `0.3` |
-| Copywriter *(reviewer)* | `get_copywriter_llm()` + `with_structured_output` | `openai/gpt-oss-20b` | `0.3` |
+| <img src="docs/icons/brain-violet.svg" width="16" alt=""> Supervisor | `get_supervisor_llm()` | `openai/gpt-oss-120b` | `0.0` |
+| <img src="docs/icons/microscope-blue.svg" width="16" alt=""> Researcher | `get_researcher_llm()` | `openai/gpt-oss-120b` | `0.0` |
+| <img src="docs/icons/pen-pink.svg" width="16" alt=""> Copywriter *(drafting)* | `get_copywriter_llm()` | `openai/gpt-oss-20b` | `0.3` |
+| <img src="docs/icons/pen-pink.svg" width="16" alt=""> Copywriter *(reviewer)* | `get_copywriter_llm()` + `with_structured_output` | `openai/gpt-oss-20b` | `0.3` |
 
 All factories are `lru_cache`d, so each agent gets exactly one client per process. Models must support tool calling; the reviewer additionally needs strict JSON-schema structured output.
 
 ---
 
-## 🧪 Testing
+## <img src="docs/icons/flask-outline-emerald.svg" width="24" alt=""> Testing
 
 *The `tests/` directory contains four runnable scripts. **None of them are offline** — they call the live Groq and Tavily APIs.*
 
 | Script | What it checks | How to run |
 | :--- | :--- | :--- |
-| `tests/research_agent_test.py` | Invokes the Researcher on an agentic-AI topic, asserts the `ResearchReport` shape and that `search_web` ≤ 2 and `extract_webpages` ≤ 2 calls were made | `uv run python tests/research_agent_test.py` |
-| `tests/copywriter_test.py` | Drives the revision loop with a mocked reviewer: first review rejects, second approves; asserts 2 review calls, `revision_count == 1`, `approved is True`, non-empty `final_content` | `uv run python tests/copywriter_test.py` |
-| `tests/test_supervisor.py` | One end-to-end writing request through the full graph; prints the report topic, findings count, final content and last message | `uv run python tests/test_supervisor.py` |
-| `tests/supervisor_conversation_test.py` | Six scenarios on a single thread, 30 s apart: research-only, general conversation, writing from previous research, writing that needs new research, clarification handling, topic switching. Prints `PASSED`/`FAILED` per check | `uv run python tests/supervisor_conversation_test.py` |
+| <img src="docs/icons/microscope-blue.svg" width="18" alt=""> `tests/research_agent_test.py` | Invokes the Researcher on an agentic-AI topic, asserts the `ResearchReport` shape and that `search_web` ≤ 2 and `extract_webpages` ≤ 2 calls were made | `uv run python tests/research_agent_test.py` |
+| <img src="docs/icons/pen-pink.svg" width="18" alt=""> `tests/copywriter_test.py` | Drives the revision loop with a mocked reviewer: first review rejects, second approves; asserts 2 review calls, `revision_count == 1`, `approved is True`, non-empty `final_content` | `uv run python tests/copywriter_test.py` |
+| <img src="docs/icons/sitemap-outline-violet.svg" width="18" alt=""> `tests/test_supervisor.py` | One end-to-end writing request through the full graph; prints the report topic, findings count, final content and last message | `uv run python tests/test_supervisor.py` |
+| <img src="docs/icons/comment-outline-slate.svg" width="18" alt=""> `tests/supervisor_conversation_test.py` | Six scenarios on a single thread, 30 s apart: research-only, general conversation, writing from previous research, writing that needs new research, clarification handling, topic switching. Prints `PASSED`/`FAILED` per check | `uv run python tests/supervisor_conversation_test.py` |
 
 > [!NOTE]
 > `pytest` is **not** a declared dependency. `uv run --with pytest pytest` collects exactly two tests — `tests/copywriter_test.py::test_copywriter_revision` and `tests/research_agent_test.py::test_researcher`. The other two files are `__main__` scripts with nothing to collect.
@@ -523,82 +548,90 @@ The conversation suite validates routing behaviour — who was called, in what o
 
 ---
 
-## 🧩 Extending the system
+## <img src="docs/icons/puzzle-outline-pink.svg" width="24" alt=""> Extending the system
 
 | Goal | Where to change |
 | :--- | :--- |
-| 🎛️ Swap models | `SUPERVISOR_MODEL` / `RESEARCHER_MODEL` / `COPYWRITER_MODEL` in `.env` |
-| 🌡️ Change creativity | `temperature` in `config/llm.py` |
-| 🛡️ Tune research limits / retries | The `middleware=[...]` list in `build_researcher_agent()` |
-| 📏 Change tool bounds | `SearchInput` / `ExtractInput` and the truncation slices in `tools/research_tools.py` |
-| 🧰 Add a research tool | Append it to `research_tools`; add a matching `ToolCallLimitMiddleware` if it needs a cap |
-| 🔁 Allow more revisions | `MAX_REVISIONS` in `agents/copywriter.py` |
-| 🤖 Add a subagent | Extend the `Literal` in `handoff_to_subagent`, add a `call_<agent>` node, list it in `ToolNode(destinations=...)`, add its edge, and describe it in `SUPERVISOR_SYSTEM_PROMPT` |
-| 💾 Persist memory across sessions | Replace `InMemorySaver` with a durable checkpointer and keep every custom state type in `allowed_msgpack_modules` |
-| 🖼️ Re-render the diagram | `from langchain_core.runnables.graph_mermaid import MermaidDrawMethod`, then `build_supervisor_agent().get_graph().draw_mermaid_png(output_file_path="src/supervisor_graph.png", draw_method=MermaidDrawMethod.PYPPETEER)` |
+| <img src="docs/icons/tune-variant-amber.svg" width="18" alt=""> Swap models | `SUPERVISOR_MODEL` / `RESEARCHER_MODEL` / `COPYWRITER_MODEL` in `.env` |
+| <img src="docs/icons/thermometer-amber.svg" width="18" alt=""> Change creativity | `temperature` in `config/llm.py` |
+| <img src="docs/icons/shield-check-outline-cyan.svg" width="18" alt=""> Tune research limits / retries | The `middleware=[...]` list in `build_researcher_agent()` |
+| <img src="docs/icons/ruler-slate.svg" width="18" alt=""> Change tool bounds | `SearchInput` / `ExtractInput` and the truncation slices in `tools/research_tools.py` |
+| <img src="docs/icons/toolbox-outline-cyan.svg" width="18" alt=""> Add a research tool | Append it to `research_tools`; add a matching `ToolCallLimitMiddleware` if it needs a cap |
+| <img src="docs/icons/refresh-auto-pink.svg" width="18" alt=""> Allow more revisions | `MAX_REVISIONS` in `agents/copywriter.py` |
+| <img src="docs/icons/robot-outline-pink.svg" width="18" alt=""> Add a subagent | Extend the `Literal` in `handoff_to_subagent`, add a `call_<agent>` node, list it in `ToolNode(destinations=...)`, add its edge, and describe it in `SUPERVISOR_SYSTEM_PROMPT` |
+| <img src="docs/icons/database-outline-slate.svg" width="18" alt=""> Persist memory across sessions | Replace `InMemorySaver` with a durable checkpointer and keep every custom state type in `allowed_msgpack_modules` |
+| <img src="docs/icons/image-outline-slate.svg" width="18" alt=""> Re-render the diagram | `from langchain_core.runnables.graph_mermaid import MermaidDrawMethod`, then `build_supervisor_agent().get_graph().draw_mermaid_png(output_file_path="src/supervisor_graph.png", draw_method=MermaidDrawMethod.PYPPETEER)` |
 
 > [!TIP]
 > `pyppeteer` is already a dependency, so the diagram can be regenerated locally. The first render downloads a Chromium build.
 
 ---
 
-## 🎯 Design decisions
+## <img src="docs/icons/target-amber.svg" width="24" alt=""> Design decisions
 
 | Decision | Why it matters |
 | :--- | :--- |
-| **One handoff tool, not one per agent** | A single `handoff_to_subagent` with a `Literal` target keeps the tool surface small and puts the routing rules in one docstring the model reads |
-| **`Command(goto=…, update=…)` for handoffs** | Routing and state mutation are one atomic operation, and `ToolNode(destinations=…)` makes the jump visible in the graph |
-| **Fresh research wipes old results** | Handing off to the Researcher clears `research_report` and `final_content`, so a topic switch cannot leave a stale report behind for the copywriter |
-| **Subagents get a brief, not a transcript** | `task_description` is self-contained, which keeps subagent context small and predictable |
-| **Research returns to the supervisor; writing ends the run** | The supervisor must decide whether writing is required after research, while the finished content is the natural terminal output |
-| **Typed outputs everywhere** | `ToolStrategy` for the report and strict JSON schema for the review remove brittle text parsing and make the research → writing contract explicit |
-| **`handle_errors=False` on `ToolStrategy`** | A malformed structured response fails loudly in `call_researcher` instead of silently degrading |
-| **Guardrails as middleware** | Limits and retries stay declarative and testable, and they show up as nodes in the rendered graph |
-| **Deterministic where it matters** | Temperature `0.0` for orchestration and research, `0.3` only for prose |
-| **Allowlisted serializer** | `JsonPlusSerializer(allowed_msgpack_modules=[ResearchReport, ResearchFindings])` lets Pydantic objects be checkpointed without opening the door to arbitrary deserialization |
+| <img src="docs/icons/swap-horizontal-violet.svg" width="18" alt=""> **One handoff tool, not one per agent** | A single `handoff_to_subagent` with a `Literal` target keeps the tool surface small and puts the routing rules in one docstring the model reads |
+| <img src="docs/icons/source-branch-violet.svg" width="18" alt=""> **`Command(goto=…, update=…)` for handoffs** | Routing and state mutation are one atomic operation, and `ToolNode(destinations=…)` makes the jump visible in the graph |
+| <img src="docs/icons/eraser-blue.svg" width="18" alt=""> **Fresh research wipes old results** | Handing off to the Researcher clears `research_report` and `final_content`, so a topic switch cannot leave a stale report behind for the copywriter |
+| <img src="docs/icons/file-document-outline-slate.svg" width="18" alt=""> **Subagents get a brief, not a transcript** | `task_description` is self-contained, which keeps subagent context small and predictable |
+| <img src="docs/icons/arrow-u-left-top-violet.svg" width="18" alt=""> **Research returns to the supervisor; writing ends the run** | The supervisor must decide whether writing is required after research, while the finished content is the natural terminal output |
+| <img src="docs/icons/code-braces-blue.svg" width="18" alt=""> **Typed outputs everywhere** | `ToolStrategy` for the report and strict JSON schema for the review remove brittle text parsing and make the research → writing contract explicit |
+| <img src="docs/icons/alert-outline-amber.svg" width="18" alt=""> **`handle_errors=False` on `ToolStrategy`** | A malformed structured response fails loudly in `call_researcher` instead of silently degrading |
+| <img src="docs/icons/shield-check-outline-cyan.svg" width="18" alt=""> **Guardrails as middleware** | Limits and retries stay declarative and testable, and they show up as nodes in the rendered graph |
+| <img src="docs/icons/tune-variant-amber.svg" width="18" alt=""> **Deterministic where it matters** | Temperature `0.0` for orchestration and research, `0.3` only for prose |
+| <img src="docs/icons/lock-outline-slate.svg" width="18" alt=""> **Allowlisted serializer** | `JsonPlusSerializer(allowed_msgpack_modules=[ResearchReport, ResearchFindings])` lets Pydantic objects be checkpointed without opening the door to arbitrary deserialization |
 
 ---
 
-## 📌 Known limitations
+## <img src="docs/icons/alert-outline-amber.svg" width="24" alt=""> Known limitations
 
 *Verified gaps in the current repository — useful if you plan to build on it.*
 
 | Gap | What the code does today |
 | :--- | :--- |
-| 📄 **No `LICENSE` file** | No license is declared, so the project is not explicitly open source |
-| 📝 **Placeholder project metadata** | `pyproject.toml` still has `description = "Add your description here"` |
-| 🔌 **Broken console script** | `supervisor-multi-agent` resolves to `supervisor_multi_agent:main`, the hello-world stub in `__init__.py`; the real CLI is `supervisor_multi_agent.main:main` |
-| 🧠 **In-process memory only** | `InMemorySaver` loses history on restart, and `main.py` hard-codes `thread_id="thread_test_001"`, so every session starts from the same empty thread |
-| ✅ **Approval is advisory** | `finalize_content` returns the latest draft even when the reviewer never approved it (the approval check is commented out), and `MAX_REVISIONS = 1` caps the loop at a single revision |
-| 🔚 **The supervisor never sees the final content** | `call_copywriter` goes straight to `END`; the edge back to `supervisor` is commented out |
-| 🧭 **The research → copywriter order is prompt-enforced** | The only hard guard is "the copywriter requires a research report" |
-| ⏳ **No streaming or progress feedback** | Each turn is one blocking `invoke()`; intermediate tool activity is only visible through LangSmith |
-| 🧹 **No CI, lint, type-check or formatting config** | No dev/test dependencies are declared either |
-| 🧪 **No offline tests** | Every test hits live APIs; the copywriter test still performs real draft generation |
-| 🧽 **Minor code hygiene** | Unused imports (`AnyMessage` in `agents/supervisor.py`, `pprint` in `agents/researcher.py`, `AIMessage` in `agents/copywriter.py`) and a commented-out debug variant of `call_researcher` remain in the source |
-| 📦 **`pyppeteer` is a runtime dependency** | It is used only to render the graph image and would fit better as an optional/dev dependency |
+| <img src="docs/icons/scale-balance-amber.svg" width="18" alt=""> **No `LICENSE` file** | No license is declared, so the project is not explicitly open source |
+| <img src="docs/icons/file-document-edit-outline-amber.svg" width="18" alt=""> **Placeholder project metadata** | `pyproject.toml` still has `description = "Add your description here"` |
+| <img src="docs/icons/power-plug-off-outline-red.svg" width="18" alt=""> **Broken console script** | `supervisor-multi-agent` resolves to `supervisor_multi_agent:main`, the hello-world stub in `__init__.py`; the real CLI is `supervisor_multi_agent.main:main` |
+| <img src="docs/icons/memory-amber.svg" width="18" alt=""> **In-process memory only** | `InMemorySaver` loses history on restart, and `main.py` hard-codes `thread_id="thread_test_001"`, so every session starts from the same empty thread |
+| <img src="docs/icons/check-circle-outline-amber.svg" width="18" alt=""> **Approval is advisory** | `finalize_content` returns the latest draft even when the reviewer never approved it (the approval check is commented out), and `MAX_REVISIONS = 1` caps the loop at a single revision |
+| <img src="docs/icons/eye-off-outline-amber.svg" width="18" alt=""> **The supervisor never sees the final content** | `call_copywriter` goes straight to `END`; the edge back to `supervisor` is commented out |
+| <img src="docs/icons/compass-outline-amber.svg" width="18" alt=""> **The research → copywriter order is prompt-enforced** | The only hard guard is "the copywriter requires a research report" |
+| <img src="docs/icons/timer-off-outline-amber.svg" width="18" alt=""> **No streaming or progress feedback** | Each turn is one blocking `invoke()`; intermediate tool activity is only visible through LangSmith |
+| <img src="docs/icons/broom-amber.svg" width="18" alt=""> **No CI, lint, type-check or formatting config** | No dev/test dependencies are declared either |
+| <img src="docs/icons/flask-outline-amber.svg" width="18" alt=""> **No offline tests** | Every test hits live APIs; the copywriter test still performs real draft generation |
+| <img src="docs/icons/code-tags-slate.svg" width="18" alt=""> **Minor code hygiene** | Unused imports (`AnyMessage` in `agents/supervisor.py`, `pprint` in `agents/researcher.py`, `AIMessage` in `agents/copywriter.py`) and a commented-out debug variant of `call_researcher` remain in the source |
+| <img src="docs/icons/package-variant-slate.svg" width="18" alt=""> **`pyppeteer` is a runtime dependency** | It is used only to render the graph image and would fit better as an optional/dev dependency |
 
 ---
 
-## 📦 Tech stack
+## <img src="docs/icons/package-variant-slate.svg" width="24" alt=""> Tech stack
 
 | Layer | Package | Version in `uv.lock` |
 | :--- | :--- | :--- |
-| Orchestration | `langgraph` | 1.2.24 |
-| Agent framework | `langchain` | 1.5.2 |
-| LLM provider | `langchain-groq` | 1.2.1 |
-| Web research | `langchain-tavily` | 0.2.18 |
-| Tracing | `langsmith` | 0.16.3 |
-| Settings | `pydantic-settings` | 2.16.3 |
-| Env loading | `python-dotenv` | 1.2.4 |
-| Graph rendering | `pyppeteer` | 0.0.25 |
-| Build backend | `uv_build` | `>=0.13.10,<0.14.0` |
+| <img src="docs/icons/sitemap-outline-violet.svg" width="18" alt=""> Orchestration | `langgraph` | 1.2.24 |
+| <img src="docs/icons/robot-outline-pink.svg" width="18" alt=""> Agent framework | `langchain` | 1.5.2 |
+| <img src="docs/icons/brain-violet.svg" width="18" alt=""> LLM provider | `langchain-groq` | 1.2.1 |
+| <img src="docs/icons/web-cyan.svg" width="18" alt=""> Web research | `langchain-tavily` | 0.2.18 |
+| <img src="docs/icons/chart-timeline-variant-emerald.svg" width="18" alt=""> Tracing | `langsmith` | 0.16.3 |
+| <img src="docs/icons/cog-outline-slate.svg" width="18" alt=""> Settings | `pydantic-settings` | 2.16.3 |
+| <img src="docs/icons/file-key-outline-slate.svg" width="18" alt=""> Env loading | `python-dotenv` | 1.2.4 |
+| <img src="docs/icons/image-outline-slate.svg" width="18" alt=""> Graph rendering | `pyppeteer` | 0.0.25 |
+| <img src="docs/icons/package-variant-slate.svg" width="18" alt=""> Build backend | `uv_build` | `>=0.13.10,<0.14.0` |
 
 <sub>Key transitive versions: `langchain-core` 1.8.5 · `langgraph-checkpoint` 4.3.2 · `langgraph-prebuilt` 1.1.3 · `pydantic` 2.14.4.</sub>
 
 ---
 
 <div align="center">
+
+<p>
+  <img src="docs/icons/brain-violet.svg" width="24" alt="">
+  <img src="docs/icons/arrow-right-slate.svg" width="16" alt="">
+  <img src="docs/icons/microscope-blue.svg" width="24" alt="">
+  <img src="docs/icons/arrow-right-slate.svg" width="16" alt="">
+  <img src="docs/icons/pen-pink.svg" width="24" alt="">
+</p>
 
 **Built by [Zeyad Ahmed](https://github.com/Zeyad-Ahmed-Mostaga)**
 
