@@ -120,9 +120,10 @@ def build_copywriter_graph() -> StateGraph:
     builder.add_edge(START,'generate_content')
     builder.add_edge('generate_content','review_content')
     builder.add_conditional_edges(
-        'review_content',
-        route_after_review,  
-    )
+                "review_content",
+                route_after_review,
+                ["finalize_content", "generate_content"],
+)
     builder.add_edge('finalize_content',END)
     return builder.compile()
 
