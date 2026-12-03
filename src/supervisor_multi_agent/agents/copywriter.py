@@ -1,4 +1,4 @@
-from typing_extensions import TypedDict, NotRequired
+from typing_extensions import TypedDict, NotRequired , Literal
 from pydantic import BaseModel , Field
 from langchain_core.messages import AIMessage, HumanMessage, SystemMessage
 
@@ -95,15 +95,17 @@ def finalize_content(state:CopywriterState)->dict:
 
 
 # Routing Function 
-def route_after_review(state:CopywriterState)->str:
+def route_after_review(
+    state: CopywriterState,
+) -> Literal["finalize_content", "generate_content"]:
     approved = state.get("approved", False)
     revision_count = state.get("revision_count", 0)
     if approved:
         return "finalize_content"
     if revision_count < MAX_REVISIONS:
         return "generate_content"
-    return 'finalize_content'  # If max revisions reached, finalize the content anyway
-
+    return "finalize_content"
+    
 
 # Buikd the graph 
 def build_copywriter_graph() -> StateGraph:
